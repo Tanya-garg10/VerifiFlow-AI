@@ -1,0 +1,6 @@
+{
+  "name": "VerifiFlow AI",
+  "description": "AI-powered document intelligence, cross-document verification, and Adaptive Data platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
