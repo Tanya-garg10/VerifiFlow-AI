@@ -95,23 +95,21 @@ All endpoints are served under `/api` (proxied to FastAPI in dev):
 
 Interactive API docs are available at `http://127.0.0.1:8001/docs` while the backend is running.
 
-## Render Deployment Instructions
+## Future Improvements
 
-### Option A: Single Web Service (Node + Python)
-1. Use a Dockerfile or Render build command installing Node, Python 3.11, `tesseract-ocr`, `npm install`, `npm run build`, and `pip install -r backend/requirements.txt`.
-2. Set Start Command: `npm start`
-3. Configure Environment Variables in Render Dashboard:
-   - `ADAPTION_API_KEY` (Secret)
-   - `JWT_SECRET` (Generate strong random value)
-   - `NODE_ENV=production`
+- **Cloud document storage**: Replace local `backend/uploads/` with S3/GCS/blob storage for scalable, durable uploads.
+- **Async verification jobs**: Move the 4-stage pipeline to a background queue (Celery/RQ or FastAPI `BackgroundTasks`) with real-time progress via WebSockets/SSE.
+- **Multi-user organizations**: Add team workspaces, role-based access (admin/reviewer/auditor), and per-org data isolation.
+- **Additional document types**: Extend extraction for bank statements, tax filings (GST returns), shipping documents, and non-English languages via multilingual OCR.
+- **Rule engine for custom checks**: Let compliance teams define their own cross-document validation rules without code changes.
+- **Audit trail & e-signatures**: Immutable log of every review action and cryptographic sign-off on final reports.
+- **Vector/semantic search**: Semantic search over historical verifications and evidence snippets using embeddings.
+- **Docker & CI/CD**: Add a `Dockerfile`, `docker-compose.yml` for one-command local setup, and GitHub Actions for lint/test/build.
+- **PostgreSQL support**: Migrate from SQLite to PostgreSQL for production multi-user deployments.
+- **Mobile-responsive audit UI**: Field-audit mode optimized for tablets on factory floors.
 
-### Option B: Split Services (Render Python Web Service + Static Site)
-1. **Backend Web Service**:
-   - Root Directory: `backend`
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - Env Vars: `ADAPTION_API_KEY`, `JWT_SECRET`, `DATABASE_URL`
-2. **Frontend Static Site**:
-   - Build Command: `npm install && npm run build`
-   - Publish Directory: `dist`
-   - Add rewrite rule forwarding `/api/*` to your Render backend URL.
+## License
+
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.
+
+Copyright 2026 Tanya Garg
