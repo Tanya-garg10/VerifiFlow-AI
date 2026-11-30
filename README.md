@@ -70,7 +70,7 @@ npm run dev   # or: bun run dev
 ```
 This launches FastAPI (`uvicorn app.main:app`) on internal port `8001` and serves the React + Vite frontend with `/api/*` proxying on `http://localhost:3000`.
 
-> **Windows note:** `server.ts` looks for the backend interpreter at `backend/.venv/bin/python`. If you created the venv on Windows (where it lives at `backend/.venv/Scripts/python.exe`), the launcher falls back to `python3`, which may not exist. Either add the venv's `Scripts` path or run the backend manually: `cd backend && .venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001`.
+> **Windows note:** `server.ts` auto-detects the backend interpreter in `backend/.venv` (both POSIX `bin/` and Windows `Scripts/` layouts). If no venv is found it falls back to `python`/`python3` on your `PATH`. To run the backend manually: `cd backend && .venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001` (Windows) or `backend/.venv/bin/python -m uvicorn ...` (macOS/Linux).
 
 ### 5. Run Backend Tests
 ```bash

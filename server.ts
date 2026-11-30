@@ -17,11 +17,18 @@ const BACKEND_PORT = parseInt(process.env.BACKEND_PORT || "8001", 10);
 const BACKEND_DIR = path.resolve(__dirname, "backend");
 
 function resolvePythonBin(): string {
-  const venvPython = path.join(BACKEND_DIR, ".venv", "bin", "python");
-  if (fs.existsSync(venvPython)) {
-    return venvPython;
+  const candidates = [
+    path.join(BACKEND_DIR, ".venv", "bin", "python"),
+    path.join(BACKEND_DIR, ".venv", "bin", "python3"),
+    path.join(BACKEND_DIR, ".venv", "Scripts", "python.exe"),
+    path.join(BACKEND_DIR, ".venv", "Scripts", "python"),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
   }
-  return "python3";
+  return process.platform === "win32" ? "python" : "python3";
 }
 
 function startBackend(): ChildProcess {
